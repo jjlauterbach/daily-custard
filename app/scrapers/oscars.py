@@ -99,13 +99,17 @@ class OscarsScraper(BaseScraper):
                 self.logger.info(f"OSCARS: Cell {i} text: '{cell_text}'")
                 self.logger.info(f"OSCARS: Cell {i} HTML: {cell_html}")
 
-                # Select the first cell that contains non-empty text or any links
-                has_text = bool(cell_text)
+                flavor_text = re.sub(
+                    rf"^{today_weekday}\w*\s+{today_day}\b",
+                    "",
+                    cell_text,
+                    flags=re.IGNORECASE,
+                ).strip()
                 has_links = bool(cell.find_elements(By.TAG_NAME, "a"))
-                if has_text or has_links:
-                    full_flavor_text = cell_text
+                if flavor_text or has_links:
+                    full_flavor_text = flavor_text or cell_text
                     flavor_cell = cell
-                    self.logger.info(f"OSCARS: Selected flavor cell text: '{cell_text}'")
+                    self.logger.info(f"OSCARS: Selected flavor cell text: '{full_flavor_text}'")
                     break
 
             # If we found a flavor cell, get all the links from that specific cell
@@ -210,24 +214,31 @@ class OscarsScraper(BaseScraper):
             else:
                 # Single flavor - use existing logic
                 if not flavor_links:
-                    self.logger.warning("OSCARS: No clickable links found for single flavor")
-                    driver.quit()
-                    return []
-
-                flavor_link = flavor_links[0]
-                expected_flavor = full_flavor_text  # Use the full text we found
-                self.logger.info(f"OSCARS: Clicking single flavor link: {expected_flavor}")
-                driver.execute_script("arguments[0].click();", flavor_link)
-                time.sleep(1)
-                flavor_data = _extract_flavor_from_modal(
-                    driver,
-                    expected_flavor,
-                    location_name,
-                    location_url,
-                    self.logger,
-                )
-                if flavor_data:
-                    flavors.append(flavor_data)
+                    self.logger.info("OSCARS: No clickable links found; using calendar flavor text")
+                    flavors.append(
+                        self.create_flavor(
+                            location_name,
+                            full_flavor_text,
+                            "",
+                            get_central_date_string(),
+                            url=location_url,
+                        )
+                    )
+                else:
+                    flavor_link = flavor_links[0]
+                    expected_flavor = full_flavor_text  # Use the full text we found
+                    self.logger.info(f"OSCARS: Clicking single flavor link: {expected_flavor}")
+                    driver.execute_script("arguments[0].click();", flavor_link)
+                    time.sleep(1)
+                    flavor_data = _extract_flavor_from_modal(
+                        driver,
+                        expected_flavor,
+                        location_name,
+                        location_url,
+                        self.logger,
+                    )
+                    if flavor_data:
+                        flavors.append(flavor_data)
 
             driver.quit()
 
