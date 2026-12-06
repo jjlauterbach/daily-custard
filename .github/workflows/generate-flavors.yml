@@ -2,7 +2,7 @@ name: Generate Daily Flavors
 
 on:
   schedule:
-    - cron: '0 8-14/2 * * *'
+    - cron: '15 8-14/2 * * *'
       timezone: 'America/Chicago'
   workflow_dispatch:  # Allow manual trigger
 
