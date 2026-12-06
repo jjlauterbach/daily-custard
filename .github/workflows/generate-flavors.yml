@@ -2,9 +2,13 @@ name: Generate Daily Flavors
 
 on:
   schedule:
-    # 14:00 UTC = 9:00 AM US Central (CDT)
-    - cron: '0 14 * * *'
+    - cron: '0 8-14/2 * * *'
+      timezone: 'America/Chicago'
   workflow_dispatch:  # Allow manual trigger
+
+concurrency:
+  group: generate-daily-flavors
+  cancel-in-progress: false
 
 permissions:
   contents: write
