@@ -249,6 +249,48 @@ class TestOscarsScraper(unittest.TestCase):
         # Verify single link was clicked
         self.assertEqual(self.mock_driver.execute_script.call_count, 1)
 
+    @patch("app.scrapers.oscars.webdriver.Chrome")
+    @patch("app.scrapers.oscars.WebDriverWait")
+    @patch("app.scrapers.oscars.OscarsScraper._get_chrome_options")
+    @patch("app.scrapers.oscars.get_central_time")
+    @patch("app.scrapers.oscars.get_central_date_string")
+    def test_single_plain_text_flavor_without_link(
+        self, mock_date_string, mock_time, mock_chrome_options, mock_wait, mock_chrome
+    ):
+        """Test scraping a plain-text flavor in a separate cell from the calendar date."""
+        mock_chrome.return_value = self.mock_driver
+        mock_chrome_options.return_value = Mock()
+        mock_time.return_value = datetime(2026, 10, 29)
+        mock_date_string.return_value = "2026-10-29"
+        mock_wait.return_value.until.return_value = True
+
+        mock_date_cell = Mock()
+        mock_date_cell.text = "Thur 29"
+        mock_date_cell.get_attribute.return_value = "Thur 29"
+        mock_date_cell.find_elements.return_value = []
+
+        mock_flavor_cell = Mock()
+        mock_flavor_cell.text = "PRALINE PUMPKIN PIE CHEESECAKE"
+        mock_flavor_cell.get_attribute.return_value = "PRALINE PUMPKIN PIE CHEESECAKE"
+        mock_flavor_cell.find_elements.return_value = []
+
+        mock_row = Mock()
+        mock_row.text = "Thur 29 PRALINE PUMPKIN PIE CHEESECAKE"
+        mock_row.find_elements.side_effect = [
+            [],
+            [mock_date_cell, mock_flavor_cell],
+        ]
+        self.mock_driver.find_elements.return_value = [mock_row]
+
+        with patch("app.scrapers.oscars.time.sleep"):
+            result = scrape_oscars()
+
+        self.assertEqual(len(result), 3)
+        self.assertTrue(
+            all(flavor["flavor"] == "PRALINE PUMPKIN PIE CHEESECAKE" for flavor in result)
+        )
+        self.mock_driver.execute_script.assert_not_called()
+
     def test_flavor_text_parsing_logic(self):
         """Test the logic for detecting multiple flavors in text."""
         test_cases = [
