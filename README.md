@@ -258,6 +258,12 @@ The cleanup workflow automatically runs when pull requests are closed (merged or
 
 Static content is served from the `static/` directory. The daily data file is generated at `static/data/flavors.json` by the scraper script.
 
+The generation workflow is scheduled for 8:15 AM, 10:15 AM, 12:15 PM, and 2:15 PM Central
+time, including daylight saving adjustments. GitHub may delay or skip scheduled
+runs. When the data is unchanged apart from the generation timestamp, the
+existing file is retained; its timestamp reflects the last published change.
+Flavor dates and the generated date are still compared, so a new day is published.
+
 ## Docker Deployment
 
 ### Build and Run
