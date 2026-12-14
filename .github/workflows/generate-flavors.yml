@@ -28,6 +28,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref }}
           token: ${{ steps.generate-token.outputs.token }}
 
       - name: Set up Python
