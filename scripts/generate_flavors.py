@@ -198,6 +198,20 @@ def generate_static_json():
     # Ensure output directory exists
     os.makedirs(output_dir, exist_ok=True)
 
+    try:
+        with open(output_path, encoding="utf-8") as f:
+            previous_output = json.load(f)
+    except FileNotFoundError:
+        previous_output = None
+
+    if previous_output is not None:
+        previous_output.pop("generated_at", None)
+        if previous_output == {
+            key: value for key, value in output.items() if key != "generated_at"
+        }:
+            logger.info(f"Flavor data unchanged; keeping existing {output_path}")
+            return output_path, len(flavors)
+
     # Write JSON file
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
