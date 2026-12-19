@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-19T13:10:59.657632-06:00",
+  "generated_at": "2026-12-19T16:18:50.356093-06:00",
   "generated_date": "2026-12-19",
-  "flavor_count": 115,
-  "location_count": 112,
+  "flavor_count": 113,
+  "location_count": 110,
   "locations": [
     {
       "id": "culvers-brookfield-capitol",
@@ -1851,40 +1851,6 @@
         {
           "name": "Kit Kat Bar",
           "description": "A malt-flavored custard with pieces of Kit Kat bar candy.",
-          "date": "2026-12-19"
-        }
-      ]
-    },
-    {
-      "id": "georgieporgies-oak-creek",
-      "name": "Georgie Porgie's Treefort (Oak Creek)",
-      "address": "9555 S Howell Ave, Oak Creek, WI 53154",
-      "lat": 42.86686,
-      "lng": -87.940491,
-      "brand": "Georgie Porgie's",
-      "brand_id": "georgieporgies",
-      "url": "https://georgieporgies.com",
-      "flavors": [
-        {
-          "name": "Cookie Butter Crunch",
-          "description": "Vanilla custard, Biscoff cookie, cookie butter",
-          "date": "2026-12-19"
-        }
-      ]
-    },
-    {
-      "id": "georgieporgies-racine",
-      "name": "Georgie Porgie's Treefort (Racine)",
-      "address": "5502 Washington Ave, Racine, WI 53406",
-      "lat": 42.72695,
-      "lng": -87.84831,
-      "brand": "Georgie Porgie's",
-      "brand_id": "georgieporgies",
-      "url": "https://georgieporgies.com",
-      "flavors": [
-        {
-          "name": "Cookie Butter Crunch",
-          "description": "Vanilla custard, Biscoff cookie, cookie butter",
           "date": "2026-12-19"
         }
       ]
