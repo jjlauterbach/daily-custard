@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T13:53:09.675626-06:00",
+  "generated_at": "2026-12-27T19:22:35.103190-06:00",
   "generated_date": "2026-12-27",
-  "flavor_count": 115,
-  "location_count": 112,
+  "flavor_count": 113,
+  "location_count": 110,
   "locations": [
     {
       "id": "culvers-brookfield-capitol",
@@ -1851,40 +1851,6 @@
         {
           "name": "Alaina's Foster",
           "description": "",
-          "date": "2026-12-27"
-        }
-      ]
-    },
-    {
-      "id": "georgieporgies-oak-creek",
-      "name": "Georgie Porgie's Treefort (Oak Creek)",
-      "address": "9555 S Howell Ave, Oak Creek, WI 53154",
-      "lat": 42.86686,
-      "lng": -87.940491,
-      "brand": "Georgie Porgie's",
-      "brand_id": "georgieporgies",
-      "url": "https://georgieporgies.com",
-      "flavors": [
-        {
-          "name": "Closed",
-          "description": "Closed for Prayer & Rest!",
-          "date": "2026-12-27"
-        }
-      ]
-    },
-    {
-      "id": "georgieporgies-racine",
-      "name": "Georgie Porgie's Treefort (Racine)",
-      "address": "5502 Washington Ave, Racine, WI 53406",
-      "lat": 42.72695,
-      "lng": -87.84831,
-      "brand": "Georgie Porgie's",
-      "brand_id": "georgieporgies",
-      "url": "https://georgieporgies.com",
-      "flavors": [
-        {
-          "name": "Closed",
-          "description": "Closed for Prayer & Rest!",
           "date": "2026-12-27"
         }
       ]
