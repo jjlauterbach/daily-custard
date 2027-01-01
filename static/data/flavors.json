@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T15:27:16.557797-06:00",
+  "generated_at": "2026-12-31T21:51:41.035045-06:00",
   "generated_date": "2026-12-31",
-  "flavor_count": 116,
-  "location_count": 110,
+  "flavor_count": 117,
+  "location_count": 111,
   "locations": [
     {
       "id": "culvers-brookfield-capitol",
@@ -1754,23 +1754,6 @@
       ]
     },
     {
-      "id": "kraverz-main",
-      "name": "Kraverz Frozen Custard",
-      "address": "N88W15325 Main St, Menomonee Falls, WI 53051",
-      "lat": 43.177930369224,
-      "lng": -88.10022265767095,
-      "brand": "Kraverz",
-      "brand_id": "kraverz",
-      "url": "https://www.kraverzcustard.com/",
-      "flavors": [
-        {
-          "name": "Snicker Swirl",
-          "description": "",
-          "date": "2026-12-31"
-        }
-      ]
-    },
-    {
       "id": "murfs-main",
       "name": "Murf's Frozen Custard",
       "address": "12505 W Burleigh Rd, Brookfield, WI 53005",
@@ -1851,6 +1834,40 @@
         {
           "name": "Closing at 7 pm tonight",
           "description": "Have a safe and happy New Year's Eve!",
+          "date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "georgieporgies-oak-creek",
+      "name": "Georgie Porgie's Treefort (Oak Creek)",
+      "address": "9555 S Howell Ave, Oak Creek, WI 53154",
+      "lat": 42.86686,
+      "lng": -87.940491,
+      "brand": "Georgie Porgie's",
+      "brand_id": "georgieporgies",
+      "url": "https://georgieporgies.com",
+      "flavors": [
+        {
+          "name": "Oreo Marshmallow Creme",
+          "description": "Vanilla custard, Oreo’s, marshmallow creme",
+          "date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "georgieporgies-racine",
+      "name": "Georgie Porgie's Treefort (Racine)",
+      "address": "5502 Washington Ave, Racine, WI 53406",
+      "lat": 42.72695,
+      "lng": -87.84831,
+      "brand": "Georgie Porgie's",
+      "brand_id": "georgieporgies",
+      "url": "https://georgieporgies.com",
+      "flavors": [
+        {
+          "name": "Oreo Marshmallow Creme",
+          "description": "Vanilla custard, Oreo’s, marshmallow creme",
           "date": "2026-12-31"
         }
       ]
